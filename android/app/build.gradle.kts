@@ -32,7 +32,7 @@ android {
         create("release") {
             keyAlias      = keyProps["keyAlias"]     as String? ?: ""
             keyPassword   = keyProps["keyPassword"]  as String? ?: ""
-            storeFile     = keyProps["storeFile"]    ?.let { rootProject.file("app/$it") }
+            storeFile     = file(keyProps["storeFile"] as String)
             storePassword = keyProps["storePassword"] as String? ?: ""
         }
     }
