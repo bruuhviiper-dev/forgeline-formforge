@@ -51,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
               ListTile(
                 leading: const Icon(LucideIcons.refreshCw),
                 title: const Text('Restore Purchases'),
-                onTap: () => ps.restore(appState),
+                onTap: () => ps.restore(),
               ),
             ]),
           ),
