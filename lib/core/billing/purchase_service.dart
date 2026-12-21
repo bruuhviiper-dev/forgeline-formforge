@@ -34,7 +34,7 @@ class PurchaseService extends ChangeNotifier {
     final res = await InAppPurchase.instance.queryProductDetails(ids);
     _products = res.productDetails;
     if (kDebugMode && res.notFoundIDs.isNotEmpty) {
-      print('[PurchaseService] not found: ${r'$'}{res.notFoundIDs}');
+      debugPrint('[PurchaseService] not found: ${r'$'}{res.notFoundIDs}');
     }
   }
 
@@ -44,7 +44,7 @@ class PurchaseService extends ChangeNotifier {
         _grantPro(p.productID);
         if (p.pendingCompletePurchase) InAppPurchase.instance.completePurchase(p);
       } else if (p.status == PurchaseStatus.error) {
-        if (kDebugMode) print('[PurchaseService] error: ${r'$'}{p.error}');
+        if (kDebugMode) debugPrint('[PurchaseService] error: ${r'$'}{p.error}');
       }
     }
   }
